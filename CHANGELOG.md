@@ -18,6 +18,7 @@
 
 
 ### Added
+- 更新 `apps/qtcloud-agent` 子模块：studio/v0.1.1 重发——`PROVIDER_BASE_URL` 落仓库级变量、回退值改指 `qtcloud-agent-prod`；原回退值是模板带入的机密云地址 `qtcloudret-prod`（实证为 qtcloud-secret-prod 的 trigger URL，**不是** qtcloud-agent 旧函数，未删）；pubspec/CHANGELOG/tag 三处同笔到 0.1.1。实测发现：studio web 版运行时崩在 `Platform._environment`（dart:io 上 web），repositories 直读本地文件、从未调 provider——地址切换对当前运行时无效，接 HTTP 是待办开发
 - 更新 `apps/qtcloud-agent` 子模块：provider 惯例初始化并上线——Dockerfile、组件 CHANGELOG（provider 0.1.0 / studio 0.1.0）、fc.tf（FC 3.0 容器 + 数据桶最小读写）、deploy-provider 流水线（vet/test 门禁 → ACR → terraform apply）；OSS 凭证链兼容 FC 角色注入 `ALIBABA_CLOUD_*`（含 STS token）；按 auth/qtclass 惯例补仓库级 `ALIYUN_ACCESS_KEY`（org 级那把已失效，Init 报 InvalidAccessKeyId）；发 `provider/v0.1.0`，线上 `/health`、`/api/agents`、`/api/sessions` 全 200，deploy-studio 回退地址改指新函数
 - 更新 `docs/gallery` 子模块：WorkBuddy 提审流程固化成工具链 `mcp/workbuddy-submit.py`（pack/submit/status/credential 四命令；pack 与 status 实跑验证），文章与索引补工具链入口
 - 更新 `apps/qtcloud-agent` 子模块：配置 `release-cli` CI（`cli/*` tag 触发，版本与 CHANGELOG 校验 → fmt/test/clippy 严格门禁 → 三平台二进制挂 Release → 推 crates.io），发布首个 alpha `cli/v0.1.0-alpha.1`
