@@ -18,6 +18,8 @@
 
 
 ### Added
+- 更新 `apps/qtcloud-agent` 子模块：provider 惯例初始化并上线——Dockerfile、组件 CHANGELOG（provider 0.1.0 / studio 0.1.0）、fc.tf（FC 3.0 容器 + 数据桶最小读写）、deploy-provider 流水线（vet/test 门禁 → ACR → terraform apply）；OSS 凭证链兼容 FC 角色注入 `ALIBABA_CLOUD_*`（含 STS token）；按 auth/qtclass 惯例补仓库级 `ALIYUN_ACCESS_KEY`（org 级那把已失效，Init 报 InvalidAccessKeyId）；发 `provider/v0.1.0`，线上 `/health`、`/api/agents`、`/api/sessions` 全 200，deploy-studio 回退地址改指新函数
+- 更新 `docs/gallery` 子模块：WorkBuddy 提审流程固化成工具链 `mcp/workbuddy-submit.py`（pack/submit/status/credential 四命令；pack 与 status 实跑验证），文章与索引补工具链入口
 - 更新 `apps/qtcloud-agent` 子模块：配置 `release-cli` CI（`cli/*` tag 触发，版本与 CHANGELOG 校验 → fmt/test/clippy 严格门禁 → 三平台二进制挂 Release → 推 crates.io），发布首个 alpha `cli/v0.1.0-alpha.1`
 - 更新 `apps/qtcloud-agent` 子模块：新增 `src/cli/docs/user-guide/session-audit.md`，写清 session audit 的用法、扫描范围、六类命中、退出码、实测数据与三个盲区
 - 更新 `apps/qtcloud-agent` 子模块：`session list` 扩到 dsh / pi / opencode / hermes 四家存储，新增 `session show`（按 id 看会话详情）与 `session audit`（只读扫描敏感串，命中即退出码 1）；`registry status` 判据收紧——未知 agent 单列「无法比较」、文件名按 stem + 扩展名族对齐、本地自定义汇总一行；补 6 个单元测试
